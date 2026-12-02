@@ -1,0 +1,25 @@
+workload:
+  model_id: EleutherAI/pythia-1b
+  model_revision: f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2
+  dataset_id: Salesforce/wikitext
+  dataset_revision: b08601e04326c79dfdd32d625aee71d232d685c3
+  dataset_config: wikitext-103-raw-v1
+  data_path: data/final-1b-2048/train.npy
+  seq_len: 2048
+  effective_sequences: 4
+  precision: fp32
+  attention_backend: sdpa
+  learning_rate: 2.0e-05
+  weight_decay: 0.01
+  seed: 42
+  warmup_steps: 2
+  timed_steps: 3
+  headroom_gib: 1.0
+  device: cuda
+microbatches:
+- 1
+- 2
+- 4
+checkpoint_modes:
+- false
+- true

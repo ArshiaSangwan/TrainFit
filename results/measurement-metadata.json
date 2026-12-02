@@ -1,0 +1,71 @@
+[
+  {
+    "job_id": 52073,
+    "model": "EleutherAI/pythia-1b",
+    "sequence_length": 512,
+    "seed": 42,
+    "budget_bytes": 20000000000,
+    "source_sha256": "e09a0481a35b3c9c3a212207f11b75a4f17a891677ac0d799f367690bf249a78",
+    "packed_train_sha256": "e84fd799088e6405cd302d9a7673cdd9c6447c3a549100af24bfc8c5bf6d147e",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cuda_runtime": "12.8",
+    "software": {
+      "torch": "2.9.1",
+      "transformers": "4.57.3",
+      "datasets": "4.4.1",
+      "numpy": "2.5.4",
+      "trainfit": "0.1.0"
+    },
+    "reference_complete": true,
+    "reference_trials": {
+      "ok": 4,
+      "budget_exceeded": 6
+    }
+  },
+  {
+    "job_id": 52073,
+    "model": "EleutherAI/pythia-410m",
+    "sequence_length": 1024,
+    "seed": 42,
+    "budget_bytes": 20000000000,
+    "source_sha256": "e09a0481a35b3c9c3a212207f11b75a4f17a891677ac0d799f367690bf249a78",
+    "packed_train_sha256": "c25fe68869311e63e0730eef57c7afc4bf3f69a0656d25b733ec55a721ab1d16",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cuda_runtime": "12.8",
+    "software": {
+      "torch": "2.9.1",
+      "transformers": "4.57.3",
+      "datasets": "4.4.1",
+      "numpy": "2.5.4",
+      "trainfit": "0.1.0"
+    },
+    "reference_complete": false,
+    "reference_trials": {
+      "ok": 6,
+      "budget_exceeded": 2
+    }
+  },
+  {
+    "job_id": 52877,
+    "model": "EleutherAI/pythia-1b",
+    "sequence_length": 1024,
+    "seed": 42,
+    "budget_bytes": 26000000000,
+    "source_sha256": "e09a0481a35b3c9c3a212207f11b75a4f17a891677ac0d799f367690bf249a78",
+    "packed_train_sha256": "c25fe68869311e63e0730eef57c7afc4bf3f69a0656d25b733ec55a721ab1d16",
+    "gpu": "NVIDIA A100-SXM4-40GB",
+    "cuda_runtime": "12.8",
+    "software": {
+      "torch": "2.9.1",
+      "transformers": "4.57.3",
+      "datasets": "4.4.1",
+      "numpy": "2.5.4",
+      "trainfit": "0.1.0"
+    },
+    "reference_complete": true,
+    "reference_trials": {
+      "ok": 6,
+      "budget_exceeded": 2
+    }
+  }
+]

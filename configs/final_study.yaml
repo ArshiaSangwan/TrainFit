@@ -1,0 +1,74 @@
+methods:
+- default
+- top-k
+- recovery-off
+- manual
+- reference
+- margin
+- recovery-on
+- recovery-both
+method_rotation_offsets:
+- 0
+- 3
+- 6
+block_seeds:
+- 42
+- 123
+- 456
+long_steps: 10
+per_candidate_timeout_seconds: 180
+first_pilot:
+  cell: D1
+  seed: 42
+  methods:
+  - default
+  - recovery-both
+  - manual
+  - reference
+cells:
+- id: D1
+  config: configs/final/1b-512.yaml
+  budget_gb: 20
+  seeds:
+  - 42
+  - 123
+  - 456
+- id: E1
+  config: configs/final/410m-512.yaml
+  budget_gb: 9
+  seeds:
+  - 42
+  - 123
+  - 456
+- id: E2
+  config: configs/final/410m-1024.yaml
+  budget_gb: 20
+  seeds:
+  - 42
+- id: E3
+  config: configs/final/410m-2048.yaml
+  budget_gb: 20
+  seeds:
+  - 42
+- id: E4
+  config: configs/final/1b-1024.yaml
+  budget_gb: 30
+  seeds:
+  - 42
+- id: E5
+  config: configs/final/1b-2048.yaml
+  budget_gb: 30
+  seeds:
+  - 42
+  - 123
+  - 456
+- id: E6
+  config: configs/final/1b-512.yaml
+  budget_gb: 30
+  seeds:
+  - 42
+- id: E7
+  config: configs/final/1b-1024.yaml
+  budget_gb: 26
+  seeds:
+  - 42

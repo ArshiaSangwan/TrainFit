@@ -1,0 +1,16 @@
+.DS_Store
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.cache/
+data/
+runs/
+tmp/
+dist/
+*.safetensors
+*.pt
+*.pth
+*.trace.json*

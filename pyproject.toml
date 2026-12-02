@@ -1,0 +1,29 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "trainfit"
+version = "0.1.0"
+description = "Fixed-workload profile-guided transformer fine-tuning configuration search"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "torch==2.9.1", "transformers==4.57.3", "datasets==4.4.1",
+  "numpy>=1.26,<3", "PyYAML>=6,<7", "matplotlib>=3.8,<4",
+]
+
+[project.optional-dependencies]
+baselines = ["accelerate==1.12.0"]
+dev = ["pytest>=8,<10", "ruff>=0.11,<1"]
+
+[project.scripts]
+trainfit = "trainfit.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/trainfit"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,47 @@
+{
+  "status": "completed",
+  "max_absolute_train_loss_delta": 0.0009610652923583984,
+  "final_heldout_loss_delta": 0.0007746298952344688,
+  "declared_loss_difference_tolerance": 0.001,
+  "within_declared_loss_bound": true,
+  "default_final_validation_loss": 2.5084143319475207,
+  "selected_final_validation_loss": 2.509188961842755,
+  "updates_per_run": 100,
+  "validation_sequences": 64,
+  "train_useful_targets_per_run": 817600,
+  "default_final_validation_perplexity": 12.285433987260703,
+  "selected_final_validation_perplexity": 12.294954338601487,
+  "matched_validation_history": [
+    {
+      "optimizer_updates": 0,
+      "default_loss": 2.7675257475642074,
+      "selected_loss": 2.7675257475642074,
+      "absolute_difference": 0.0
+    },
+    {
+      "optimizer_updates": 25,
+      "default_loss": 2.529588721736303,
+      "selected_loss": 2.52958877399243,
+      "absolute_difference": 5.225612698112059e-08
+    },
+    {
+      "optimizer_updates": 50,
+      "default_loss": 2.495405277394035,
+      "selected_loss": 2.495405156085169,
+      "absolute_difference": 1.2130886606342983e-07
+    },
+    {
+      "optimizer_updates": 75,
+      "default_loss": 2.492747288160828,
+      "selected_loss": 2.4927946937994014,
+      "absolute_difference": 4.740563857330571e-05
+    },
+    {
+      "optimizer_updates": 100,
+      "default_loss": 2.5084143319475207,
+      "selected_loss": 2.509188961842755,
+      "absolute_difference": 0.0007746298952344688
+    }
+  ],
+  "scope": "Matched loss trajectories and held-out comparisons over the declared training prefix and update horizon"
+}

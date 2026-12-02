@@ -1,0 +1,61 @@
+{
+  "scope": "Independently executed search inputs on one matched workload. Training totals project common reference update latency.",
+  "runs": [
+    {
+      "block": "horizon-D1-short-52073",
+      "input_updates": 50,
+      "probe_count": 1,
+      "candidate": "b1-ckpt0",
+      "reference_update_seconds": 3.806780829000104,
+      "fresh_update_seconds": 3.810402879000094,
+      "cost_seconds": {
+        "search_process": 67.74745322499984,
+        "operational": 172.35631563299967,
+        "selected_certification": 172.0888946369996
+      }
+    },
+    {
+      "block": "horizon-D1-52073",
+      "input_updates": 1000,
+      "probe_count": 3,
+      "candidate": "b4-ckpt1",
+      "reference_update_seconds": 3.429483467999944,
+      "fresh_update_seconds": 3.430267120999929,
+      "cost_seconds": {
+        "search_process": 169.17127388500035,
+        "operational": 277.42199869,
+        "selected_certification": 277.0331108930002
+      }
+    }
+  ],
+  "projected_total_seconds": {
+    "50": {
+      "search_process": {
+        "50": 258.08649467500504,
+        "1000": 340.64544728499754
+      },
+      "operational": {
+        "50": 362.69535708300486,
+        "1000": 448.8961720899972
+      },
+      "selected_certification": {
+        "50": 362.4279360870048,
+        "1000": 448.5072842929974
+      }
+    },
+    "1000": {
+      "search_process": {
+        "50": 3874.528282225104,
+        "1000": 3598.654741884944
+      },
+      "operational": {
+        "50": 3979.1371446331036,
+        "1000": 3706.9054666899438
+      },
+      "selected_certification": {
+        "50": 3978.8697236371036,
+        "1000": 3706.5165788929444
+      }
+    }
+  }
+}
