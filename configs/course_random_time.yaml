@@ -1,0 +1,6 @@
+random_time_caps_seconds: [90, 150, 300]
+random_launch_minimum_seconds: 25
+random_time_design:
+  scope: Offline replay of recorded process times with a hard cutoff. A partially completed trial consumes its remaining allowance and cannot enter selection.
+  pilot: results/final-D1-seed42-48415/reference/grid
+  basis: A separate development run used approximately 65 to 78 seconds for complete ten-update trials and 30 to 32 seconds for warmup budget rejections. The fixed caps span roughly one, two and four successful probes. Twenty-five seconds is the minimum launch allowance, rounded below that pilot's shortest recorded process.

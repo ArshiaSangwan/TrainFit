@@ -1,0 +1,515 @@
+{
+  "scope": "Trace replay using observed trial costs. Permutations reuse the same GPU evidence. See the separate archived replay for individual permutations.",
+  "full_replay_sha256": "d688ee241cb0af94398be5f2319b78654dafcb0a2bdc00ce6dac41f6ca304421",
+  "time_design_sha256": "13cf37a8fdb5613e4206eb67dcf65433201fd20ed52e14ad4c3154cb75effbb0",
+  "blocks": {
+    "D1": {
+      "reference": "b4-ckpt1",
+      "fixed_probe_count": {
+        "shared_anchor": {
+          "1": {
+            "median_search_seconds": 71.68393029599997,
+            "exact_reference_matches": 0,
+            "accepted_outcomes": 30
+          },
+          "3": {
+            "median_search_seconds": 151.0367029814995,
+            "exact_reference_matches": 4,
+            "accepted_outcomes": 30
+          },
+          "5": {
+            "median_search_seconds": 243.29178121399968,
+            "exact_reference_matches": 13,
+            "accepted_outcomes": 30
+          },
+          "all": {
+            "median_search_seconds": 470.2799529339993,
+            "exact_reference_matches": 30,
+            "accepted_outcomes": 30
+          }
+        },
+        "unrestricted": {
+          "1": {
+            "median_search_seconds": 32.48760903749985,
+            "exact_reference_matches": 8,
+            "accepted_outcomes": 12
+          },
+          "3": {
+            "median_search_seconds": 133.9361671419997,
+            "exact_reference_matches": 12,
+            "accepted_outcomes": 26
+          },
+          "5": {
+            "median_search_seconds": 234.54019101149947,
+            "exact_reference_matches": 19,
+            "accepted_outcomes": 30
+          },
+          "all": {
+            "median_search_seconds": 470.2799529339993,
+            "exact_reference_matches": 30,
+            "accepted_outcomes": 30
+          }
+        }
+      },
+      "fixed_process_seconds": {
+        "shared_anchor": {
+          "90": {
+            "median_search_seconds": 71.68393029599997,
+            "exact_reference_matches": 0,
+            "cutoffs": 0
+          },
+          "150": {
+            "median_search_seconds": 135.80938771399974,
+            "exact_reference_matches": 3,
+            "cutoffs": 9
+          },
+          "300": {
+            "median_search_seconds": 295.24808688799976,
+            "exact_reference_matches": 15,
+            "cutoffs": 14
+          }
+        },
+        "unrestricted": {
+          "90": {
+            "median_search_seconds": 90.0,
+            "exact_reference_matches": 8,
+            "cutoffs": 26
+          },
+          "150": {
+            "median_search_seconds": 137.7870167504998,
+            "exact_reference_matches": 12,
+            "cutoffs": 12
+          },
+          "300": {
+            "median_search_seconds": 298.0889872139994,
+            "exact_reference_matches": 21,
+            "cutoffs": 12
+          }
+        }
+      },
+      "successive_halving": null,
+      "ablations": {
+        "full": {
+          "probes": [
+            "b1-ckpt0",
+            "b4-ckpt1",
+            "b2-ckpt0"
+          ],
+          "attempt_statuses": {
+            "ok": 2,
+            "budget_exceeded": 1
+          },
+          "search_seconds": 169.1362049109996,
+          "candidate": "b4-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.429483467999944,
+          "regret_percent": 0.0
+        },
+        "no-stopping": {
+          "probes": [
+            "b1-ckpt0",
+            "b4-ckpt1",
+            "b2-ckpt0",
+            "b16-ckpt1",
+            "b8-ckpt1",
+            "b16-ckpt0",
+            "b8-ckpt0",
+            "b4-ckpt0",
+            "b2-ckpt1",
+            "b1-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 4,
+            "budget_exceeded": 6
+          },
+          "search_seconds": 470.2799529339993,
+          "candidate": "b4-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.429483467999944,
+          "regret_percent": 0.0
+        },
+        "no-feasibility-weight": {
+          "probes": [
+            "b1-ckpt0",
+            "b16-ckpt0",
+            "b8-ckpt0",
+            "b4-ckpt0",
+            "b16-ckpt1",
+            "b8-ckpt1",
+            "b2-ckpt0",
+            "b4-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 2,
+            "budget_exceeded": 6
+          },
+          "search_seconds": 321.84478671999955,
+          "candidate": "b4-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.429483467999944,
+          "regret_percent": 0.0
+        },
+        "no-cost-term": {
+          "probes": [
+            "b1-ckpt0",
+            "b4-ckpt1",
+            "b2-ckpt0"
+          ],
+          "attempt_statuses": {
+            "ok": 2,
+            "budget_exceeded": 1
+          },
+          "search_seconds": 169.1362049109996,
+          "candidate": "b4-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.429483467999944,
+          "regret_percent": 0.0
+        }
+      }
+    },
+    "E2": {
+      "reference": "b2-ckpt0",
+      "fixed_probe_count": {
+        "shared_anchor": {
+          "1": {
+            "median_search_seconds": 46.48623132999995,
+            "exact_reference_matches": 0,
+            "accepted_outcomes": 30
+          },
+          "3": {
+            "median_search_seconds": 104.79355086499996,
+            "exact_reference_matches": 8,
+            "accepted_outcomes": 30
+          },
+          "5": {
+            "median_search_seconds": 174.43142293849996,
+            "exact_reference_matches": 16,
+            "accepted_outcomes": 30
+          },
+          "all": {
+            "median_search_seconds": 266.62132723199994,
+            "exact_reference_matches": 30,
+            "accepted_outcomes": 30
+          }
+        },
+        "unrestricted": {
+          "1": {
+            "median_search_seconds": 37.13703246199998,
+            "exact_reference_matches": 2,
+            "accepted_outcomes": 24
+          },
+          "3": {
+            "median_search_seconds": 101.59176451699992,
+            "exact_reference_matches": 9,
+            "accepted_outcomes": 30
+          },
+          "5": {
+            "median_search_seconds": 167.26821974499995,
+            "exact_reference_matches": 15,
+            "accepted_outcomes": 30
+          },
+          "all": {
+            "median_search_seconds": 266.62132723199994,
+            "exact_reference_matches": 30,
+            "accepted_outcomes": 30
+          }
+        }
+      },
+      "fixed_process_seconds": {
+        "shared_anchor": {
+          "90": {
+            "median_search_seconds": 82.89425914299994,
+            "exact_reference_matches": 5,
+            "cutoffs": 10
+          },
+          "150": {
+            "median_search_seconds": 140.14912156349996,
+            "exact_reference_matches": 12,
+            "cutoffs": 13
+          },
+          "300": {
+            "median_search_seconds": 266.62132723199994,
+            "exact_reference_matches": 30,
+            "cutoffs": 0
+          }
+        },
+        "unrestricted": {
+          "90": {
+            "median_search_seconds": 82.89425914299994,
+            "exact_reference_matches": 8,
+            "cutoffs": 10
+          },
+          "150": {
+            "median_search_seconds": 145.24881297449997,
+            "exact_reference_matches": 12,
+            "cutoffs": 9
+          },
+          "300": {
+            "median_search_seconds": 266.62132723199994,
+            "exact_reference_matches": 30,
+            "cutoffs": 0
+          }
+        }
+      },
+      "successive_halving": {
+        "scope": "Two-rung sequential successive halving replay using separate measured 3-update screens and 10-update restarts. Both process costs are charged. No live controller or new verification time is measured.",
+        "eta": 2,
+        "short_attempts": 8,
+        "long_attempts": 4,
+        "short_search_seconds": 173.41158062099976,
+        "short_trials_sha256": {
+          "top-k/search/screen-b1-ckpt0/result.json": "77d77a3dcab3b88789dbcc0f52066be4a6073cd1727c4717b1f7e051c97d19ce",
+          "top-k/search/screen-b1-ckpt1/result.json": "922ab618cfb85c060ba9e416c888eaf9dfda67c9fc04dc59d43dc60fd2a922af",
+          "top-k/search/screen-b2-ckpt0/result.json": "c2b520ae13dd5372951990a74bf150aec2f7dce07747248555cdd079e19ec440",
+          "top-k/search/screen-b2-ckpt1/result.json": "2a39b323d9f98cfc9156abcc2f632e14dc2730c4634db2c4bbb318863c399a58",
+          "top-k/search/screen-b4-ckpt0/result.json": "95f8430e5e94c091462dc8345f734099fc02bf3e682a599d26d4de5b2209fdec",
+          "top-k/search/screen-b4-ckpt1/result.json": "20b5550077205f3dd79bb5b0c4d32b36793acaa429d9ca9f9cb851063f40fba6",
+          "top-k/search/screen-b8-ckpt0/result.json": "0e8115fbd20ba840ac47d61c7ac7e1aa7185d8d1f1bf484cb876bf15cbea83d7",
+          "top-k/search/screen-b8-ckpt1/result.json": "b272c82b8772896a3430998336d5d8e1146157a7d652057837ad6366de34d6b7"
+        },
+        "total_search_seconds": 326.62005513099973,
+        "long_rung": {
+          "probes": [
+            "b2-ckpt0",
+            "b1-ckpt0",
+            "b8-ckpt1",
+            "b4-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 4
+          },
+          "search_seconds": 153.20847450999997,
+          "candidate": "b2-ckpt0",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 1.5710642905000327,
+          "regret_percent": 0.0
+        }
+      },
+      "ablations": {
+        "full": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt1",
+            "b2-ckpt0"
+          ],
+          "attempt_statuses": {
+            "ok": 3
+          },
+          "search_seconds": 116.80044669699998,
+          "candidate": "b2-ckpt0",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 1.5710642905000327,
+          "regret_percent": 0.0
+        },
+        "no-stopping": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt1",
+            "b2-ckpt0",
+            "b8-ckpt0",
+            "b4-ckpt0",
+            "b4-ckpt1",
+            "b2-ckpt1",
+            "b1-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 6,
+            "budget_exceeded": 2
+          },
+          "search_seconds": 266.62132723199994,
+          "candidate": "b2-ckpt0",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 1.5710642905000327,
+          "regret_percent": 0.0
+        },
+        "no-feasibility-weight": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt0",
+            "b4-ckpt0",
+            "b8-ckpt1",
+            "b2-ckpt0"
+          ],
+          "attempt_statuses": {
+            "ok": 3,
+            "budget_exceeded": 2
+          },
+          "search_seconds": 151.27943884899997,
+          "candidate": "b2-ckpt0",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 1.5710642905000327,
+          "regret_percent": 0.0
+        },
+        "no-cost-term": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt1",
+            "b2-ckpt0"
+          ],
+          "attempt_statuses": {
+            "ok": 3
+          },
+          "search_seconds": 116.80044669699998,
+          "candidate": "b2-ckpt0",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 1.5710642905000327,
+          "regret_percent": 0.0
+        }
+      }
+    },
+    "E7": {
+      "reference": "b8-ckpt1",
+      "fixed_probe_count": {
+        "shared_anchor": {
+          "1": {
+            "median_search_seconds": 88.98318906999998,
+            "exact_reference_matches": 0,
+            "accepted_outcomes": 30
+          },
+          "3": {
+            "median_search_seconds": 202.94472960249988,
+            "exact_reference_matches": 10,
+            "accepted_outcomes": 30
+          },
+          "5": {
+            "median_search_seconds": 326.8586459549997,
+            "exact_reference_matches": 21,
+            "accepted_outcomes": 30
+          },
+          "all": {
+            "median_search_seconds": 499.29603702699956,
+            "exact_reference_matches": 30,
+            "accepted_outcomes": 30
+          }
+        },
+        "unrestricted": {
+          "1": {
+            "median_search_seconds": 69.38361967750001,
+            "exact_reference_matches": 2,
+            "accepted_outcomes": 24
+          },
+          "3": {
+            "median_search_seconds": 191.5826424094999,
+            "exact_reference_matches": 7,
+            "accepted_outcomes": 30
+          },
+          "5": {
+            "median_search_seconds": 316.2280671494997,
+            "exact_reference_matches": 18,
+            "accepted_outcomes": 30
+          },
+          "all": {
+            "median_search_seconds": 499.29603702699956,
+            "exact_reference_matches": 30,
+            "accepted_outcomes": 30
+          }
+        }
+      },
+      "fixed_process_seconds": {
+        "shared_anchor": {
+          "90": {
+            "median_search_seconds": 88.98318906999998,
+            "exact_reference_matches": 0,
+            "cutoffs": 0
+          },
+          "150": {
+            "median_search_seconds": 150.0,
+            "exact_reference_matches": 0,
+            "cutoffs": 30
+          },
+          "300": {
+            "median_search_seconds": 300.0,
+            "exact_reference_matches": 14,
+            "cutoffs": 20
+          }
+        },
+        "unrestricted": {
+          "90": {
+            "median_search_seconds": 72.67156666799997,
+            "exact_reference_matches": 2,
+            "cutoffs": 8
+          },
+          "150": {
+            "median_search_seconds": 150.0,
+            "exact_reference_matches": 6,
+            "cutoffs": 20
+          },
+          "300": {
+            "median_search_seconds": 289.10375151949984,
+            "exact_reference_matches": 15,
+            "cutoffs": 11
+          }
+        }
+      },
+      "successive_halving": null,
+      "ablations": {
+        "full": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 2
+          },
+          "search_seconds": 151.20130465499983,
+          "candidate": "b8-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.3642430214999877,
+          "regret_percent": 0.0
+        },
+        "no-stopping": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt1",
+            "b8-ckpt0",
+            "b4-ckpt0",
+            "b4-ckpt1",
+            "b2-ckpt1",
+            "b2-ckpt0",
+            "b1-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 6,
+            "budget_exceeded": 2
+          },
+          "search_seconds": 499.29603702699956,
+          "candidate": "b8-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.3642430214999877,
+          "regret_percent": 0.0
+        },
+        "no-feasibility-weight": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt0",
+            "b4-ckpt0",
+            "b8-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 2,
+            "budget_exceeded": 2
+          },
+          "search_seconds": 211.05707799799973,
+          "candidate": "b8-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.3642430214999877,
+          "regret_percent": 0.0
+        },
+        "no-cost-term": {
+          "probes": [
+            "b1-ckpt0",
+            "b8-ckpt1"
+          ],
+          "attempt_statuses": {
+            "ok": 2
+          },
+          "search_seconds": 151.20130465499983,
+          "candidate": "b8-ckpt1",
+          "status": "reference_accepted",
+          "reference_seconds_per_update": 3.3642430214999877,
+          "regret_percent": 0.0
+        }
+      }
+    }
+  }
+}

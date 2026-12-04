@@ -1,69 +1,174 @@
 [
   {
+    "cell": "D1",
     "job_id": 52073,
-    "model": "EleutherAI/pythia-1b",
-    "sequence_length": 512,
-    "seed": 42,
-    "budget_bytes": 20000000000,
+    "workload": {
+      "model_id": "EleutherAI/pythia-1b",
+      "model_revision": "f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2",
+      "dataset_id": "Salesforce/wikitext",
+      "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "dataset_config": "wikitext-103-raw-v1",
+      "data_path": "data/final-1b-512/train.npy",
+      "seq_len": 512,
+      "effective_sequences": 16,
+      "precision": "fp32",
+      "attention_backend": "sdpa",
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "seed": 42,
+      "warmup_steps": 2,
+      "timed_steps": 3,
+      "headroom_gib": 1.0,
+      "device": "cuda"
+    },
     "source_sha256": "e09a0481a35b3c9c3a212207f11b75a4f17a891677ac0d799f367690bf249a78",
     "packed_train_sha256": "e84fd799088e6405cd302d9a7673cdd9c6447c3a549100af24bfc8c5bf6d147e",
-    "gpu": "NVIDIA A100-SXM4-40GB",
-    "cuda_runtime": "12.8",
-    "software": {
-      "torch": "2.9.1",
-      "transformers": "4.57.3",
-      "datasets": "4.4.1",
-      "numpy": "2.5.4",
-      "trainfit": "0.1.0"
+    "hardware": {
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "gpu_total_bytes": 42430300160,
+      "gpu_capability": [
+        8,
+        0
+      ],
+      "software": {
+        "torch": "2.9.1",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "2.5.4",
+        "trainfit": "0.1.0"
+      },
+      "cuda_runtime": "12.8",
+      "execution_settings": {
+        "deterministic_algorithms": true,
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "sdpa_enabled": {
+          "flash": true,
+          "math": true,
+          "mem_efficient": true,
+          "cudnn": true
+        }
+      }
     },
     "reference_complete": true,
-    "reference_trials": {
+    "reference_attempts": {
       "ok": 4,
       "budget_exceeded": 6
     }
   },
   {
-    "job_id": 52073,
-    "model": "EleutherAI/pythia-410m",
-    "sequence_length": 1024,
-    "seed": 42,
-    "budget_bytes": 20000000000,
+    "cell": "E2",
+    "job_id": 53022,
+    "workload": {
+      "model_id": "EleutherAI/pythia-410m",
+      "model_revision": "9879c9b5f8bea9051dcb0e68dff21493d67e9d4f",
+      "dataset_id": "Salesforce/wikitext",
+      "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "dataset_config": "wikitext-103-raw-v1",
+      "data_path": "data/final-410m-1024/train.npy",
+      "seq_len": 1024,
+      "effective_sequences": 8,
+      "precision": "fp32",
+      "attention_backend": "eager",
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "seed": 42,
+      "warmup_steps": 2,
+      "timed_steps": 3,
+      "headroom_gib": 1.0,
+      "device": "cuda"
+    },
     "source_sha256": "e09a0481a35b3c9c3a212207f11b75a4f17a891677ac0d799f367690bf249a78",
     "packed_train_sha256": "c25fe68869311e63e0730eef57c7afc4bf3f69a0656d25b733ec55a721ab1d16",
-    "gpu": "NVIDIA A100-SXM4-40GB",
-    "cuda_runtime": "12.8",
-    "software": {
-      "torch": "2.9.1",
-      "transformers": "4.57.3",
-      "datasets": "4.4.1",
-      "numpy": "2.5.4",
-      "trainfit": "0.1.0"
+    "hardware": {
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "gpu_total_bytes": 42430300160,
+      "gpu_capability": [
+        8,
+        0
+      ],
+      "software": {
+        "torch": "2.9.1",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "2.5.4",
+        "trainfit": "0.1.0"
+      },
+      "cuda_runtime": "12.8",
+      "execution_settings": {
+        "deterministic_algorithms": true,
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "sdpa_enabled": {
+          "flash": true,
+          "math": true,
+          "mem_efficient": true,
+          "cudnn": true
+        }
+      }
     },
-    "reference_complete": false,
-    "reference_trials": {
+    "reference_complete": true,
+    "reference_attempts": {
       "ok": 6,
       "budget_exceeded": 2
     }
   },
   {
+    "cell": "E7",
     "job_id": 52877,
-    "model": "EleutherAI/pythia-1b",
-    "sequence_length": 1024,
-    "seed": 42,
-    "budget_bytes": 26000000000,
+    "workload": {
+      "model_id": "EleutherAI/pythia-1b",
+      "model_revision": "f73d7dcc545c8bd326d8559c8ef84ffe92fea6b2",
+      "dataset_id": "Salesforce/wikitext",
+      "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+      "dataset_config": "wikitext-103-raw-v1",
+      "data_path": "data/final-1b-1024/train.npy",
+      "seq_len": 1024,
+      "effective_sequences": 8,
+      "precision": "fp32",
+      "attention_backend": "sdpa",
+      "learning_rate": 2e-05,
+      "weight_decay": 0.01,
+      "seed": 42,
+      "warmup_steps": 2,
+      "timed_steps": 3,
+      "headroom_gib": 1.0,
+      "device": "cuda"
+    },
     "source_sha256": "e09a0481a35b3c9c3a212207f11b75a4f17a891677ac0d799f367690bf249a78",
     "packed_train_sha256": "c25fe68869311e63e0730eef57c7afc4bf3f69a0656d25b733ec55a721ab1d16",
-    "gpu": "NVIDIA A100-SXM4-40GB",
-    "cuda_runtime": "12.8",
-    "software": {
-      "torch": "2.9.1",
-      "transformers": "4.57.3",
-      "datasets": "4.4.1",
-      "numpy": "2.5.4",
-      "trainfit": "0.1.0"
+    "hardware": {
+      "gpu_name": "NVIDIA A100-SXM4-40GB",
+      "gpu_total_bytes": 42430300160,
+      "gpu_capability": [
+        8,
+        0
+      ],
+      "software": {
+        "torch": "2.9.1",
+        "transformers": "4.57.3",
+        "datasets": "4.4.1",
+        "numpy": "2.5.4",
+        "trainfit": "0.1.0"
+      },
+      "cuda_runtime": "12.8",
+      "execution_settings": {
+        "deterministic_algorithms": true,
+        "matmul_allow_tf32": false,
+        "cudnn_allow_tf32": false,
+        "cudnn_benchmark": false,
+        "sdpa_enabled": {
+          "flash": true,
+          "math": true,
+          "mem_efficient": true,
+          "cudnn": true
+        }
+      }
     },
     "reference_complete": true,
-    "reference_trials": {
+    "reference_attempts": {
       "ok": 6,
       "budget_exceeded": 2
     }

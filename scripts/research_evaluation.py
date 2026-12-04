@@ -5,6 +5,7 @@ import argparse
 import json
 import math
 import os
+import random
 import shutil
 import subprocess
 import sys
@@ -15,6 +16,7 @@ from pathlib import Path
 import yaml
 
 from trainfit.config import Candidate, load_config
+from trainfit.horizon import propose_probe
 from trainfit.results import atomic_json, atomic_yaml, environment, file_hash, utc_now
 from trainfit.runner import run_trial, source_identity
 from trainfit.search import numerical_acceptance, rank, tune, verify
@@ -30,7 +32,54 @@ METHODS = [
     "recovery-both",
     "default",
     "horizon",
+    "random-k",
+    "horizon-ablation",
 ]
+
+HORIZON_VARIANTS = ("full", "no-stopping", "no-feasibility-weight", "no-cost-term")
+
+
+def random_probe_order(candidates, seed: int, *, shared_anchor: bool = True):
+    """Build a seeded permutation without reading any trial outcomes."""
+    remaining = sorted(candidates, key=lambda c: (c.microbatch_size, c.checkpointing))
+    if not remaining or len(set(remaining)) != len(remaining):
+        raise ValueError("Random search requires unique legal candidates")
+    prefix = [remaining.pop(0)] if shared_anchor else []
+    random.Random(seed).shuffle(remaining)
+    return prefix + remaining
+
+
+def choose_horizon_variant(remaining, observed, workload, budget, updates, variant):
+    ranked = rank(observed, budget)
+    choice, decision = propose_probe(
+        remaining,
+        [] if variant == "no-feasibility-weight" else observed,
+        ranked,
+        workload,
+        budget,
+        updates,
+    )
+    if not ranked or not remaining:
+        return choice, decision
+    forecasts = decision["forecasts"]
+    if variant == "no-stopping":
+        best = max(forecasts, key=lambda row: row["projected_net_savings_seconds"])
+        choice = Candidate(**best["candidate"])
+        decision = dict(decision, reason="continue_until_all_probed", candidate=best["candidate"])
+    elif variant == "no-cost-term":
+        incumbent = ranked[0]["median_update_seconds"]
+
+        def gain(row):
+            return row["feasibility_weight"] * max(0, incumbent - row["predicted_update_seconds"])
+
+        best = max(forecasts, key=gain)
+        choice = Candidate(**best["candidate"]) if gain(best) > 0 else None
+        decision = dict(
+            decision,
+            reason="positive_gross_savings" if choice else "no_positive_gross_savings",
+            candidate=best["candidate"] if choice else None,
+        )
+    return choice, decision
 
 
 def study_protocol(w, candidates, budget, methods, timed_steps, timeout):
@@ -177,6 +226,11 @@ def main():
     p.add_argument("--seed", type=int)
     p.add_argument("--methods", nargs="+", choices=METHODS)
     p.add_argument("--horizon-updates", type=int, help="Remaining updates for the horizon method")
+    p.add_argument("--horizon-variant", choices=HORIZON_VARIANTS)
+    p.add_argument("--policy-seed", type=int, help="Permutation seed for random-k")
+    p.add_argument(
+        "--random-probes", type=int, help="Probe limit for random-k, including the anchor"
+    )
     p.add_argument("--matrix", type=Path, help="Bind a final block to the predeclared YAML matrix")
     p.add_argument("--cell", help="Declared matrix condition, e.g. D1 or E3")
     p.add_argument("--pilot", action="store_true", help="Use the matrix's restricted first pilot")
@@ -198,21 +252,39 @@ def main():
     )
     args = p.parse_args()
     matrix_binding = apply_matrix(args, p)
-    if "horizon" in args.methods:
+    if {"horizon", "horizon-ablation"} & set(args.methods):
         if args.horizon_updates is None or args.horizon_updates < 1:
             p.error("The horizon method requires a positive --horizon-updates")
     elif args.horizon_updates is not None:
         p.error("--horizon-updates requires the horizon method")
+    if (args.horizon_variant is not None) != ("horizon-ablation" in args.methods):
+        p.error("--horizon-variant is required for horizon-ablation only")
     if not math.isfinite(args.memory_budget_gb) or args.memory_budget_gb <= 0:
         p.error("Positive finite memory budget required")
     w, candidates = load_config(args.config)
     if args.seed is not None:
         w = replace(w, seed=args.seed)
+    if "random-k" in args.methods:
+        if args.policy_seed is None or args.policy_seed < 0:
+            p.error("Random search requires a nonnegative --policy-seed")
+        args.random_probes = 3 if args.random_probes is None else args.random_probes
+        if not 1 <= args.random_probes <= len(candidates):
+            p.error("--random-probes must be within the legal grid size")
+    elif args.policy_seed is not None or args.random_probes is not None:
+        p.error("Random search options require the random-k method")
     budget = int(args.memory_budget_gb * 1e9)
     spec = study_protocol(w, candidates, budget, args.methods, args.timed_steps, args.timeout)
     spec.update(matrix_binding)
     if args.horizon_updates is not None:
         spec["horizon_updates"] = args.horizon_updates
+    if args.horizon_variant is not None:
+        spec["horizon_variant"] = args.horizon_variant
+    if "random-k" in args.methods:
+        spec["random_policy"] = {
+            "seed": args.policy_seed,
+            "probe_limit": args.random_probes,
+            "shared_anchor": True,
+        }
     spec["extra_410m_enabled"] = not args.skip_extra_410m
     if args.dry_run:
         print(json.dumps(spec, indent=2))
@@ -421,11 +493,40 @@ def main():
         save(name)
         return row
 
+    def probe_variant(out):
+        remaining = list(candidates)
+        records, decisions = [], []
+        workload = replace(w, timed_steps=args.timed_steps)
+        while True:
+            candidate, decision = choose_horizon_variant(
+                remaining, records, workload, budget, args.horizon_updates, args.horizon_variant
+            )
+            decisions.append(decision)
+            atomic_json(out / "probe-decisions.json", decisions)
+            if candidate is None:
+                return records
+            remaining.remove(candidate)
+            records.append(
+                run_trial(
+                    workload,
+                    candidate,
+                    out / f"probe-{candidate.name}",
+                    budget,
+                    args.timeout,
+                    stop_on_budget_excess=True,
+                    deadline_epoch=args.stop_epoch,
+                )
+            )
+
     try:
         for policy in args.methods:
             if any(m["method"] == policy for m in methods):
                 continue
-            reserve = 700 if policy in {"top-k", "reference", "margin", "horizon"} else 330
+            reserve = (
+                700
+                if policy in {"top-k", "reference", "margin", "horizon", "horizon-ablation"}
+                else 330
+            )
             if not available(reserve):
                 print("TIME_RESERVE", policy, flush=True)
                 break
@@ -479,6 +580,58 @@ def main():
                     save(policy)
                     continue
                 accept(policy, out, rec, summary["cumulative_trial_wall_seconds"], started)
+            elif policy in {"random-k", "horizon-ablation"}:
+                if policy == "random-k":
+                    order = random_probe_order(candidates, args.policy_seed)[: args.random_probes]
+                    atomic_json(
+                        out / "probe-order.json", [asdict(candidate) for candidate in order]
+                    )
+                    mirror(out)
+                    records = phase(
+                        policy + "/search",
+                        lambda out=out, order=order: [
+                            run_trial(
+                                replace(w, timed_steps=args.timed_steps),
+                                candidate,
+                                out / f"probe-{candidate.name}",
+                                budget,
+                                args.timeout,
+                                stop_on_budget_excess=True,
+                                deadline_epoch=args.stop_epoch,
+                            )
+                            for candidate in order
+                        ],
+                    )
+                else:
+                    records = phase(policy + "/search", lambda out=out: probe_variant(out))
+                core_seconds = sum(result["parent_wall_seconds"] for result in records)
+                ranked = rank(records, budget)
+                if not ranked:
+                    methods.append(
+                        {
+                            "method": policy,
+                            "attempt_directory": str(out),
+                            "status": "no_feasible_candidate",
+                            "core_search_process_seconds": core_seconds,
+                            "observed_warm_cache_operational_seconds": time.perf_counter()
+                            - started,
+                        }
+                    )
+                    save(policy)
+                    continue
+                best = ranked[0]
+                rec = out / "recommendation.yaml"
+                atomic_yaml(
+                    rec,
+                    {
+                        "workload": best["workload"],
+                        "candidate": best["candidate"],
+                        "selected_result": best,
+                        "memory_budget_bytes": budget,
+                        "status": "not_verified",
+                    },
+                )
+                accept(policy, out, rec, core_seconds, started)
             elif policy in {"reference", "manual"}:
                 phase(
                     policy + "/full-grid",

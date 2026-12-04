@@ -218,6 +218,9 @@ def main():
     p.add_argument("--updates", type=int, default=20)
     p.add_argument("--validation-sequences", type=int, default=8)
     p.add_argument(
+        "--selected-only", action="store_true", help="Train only the verified recommendation"
+    )
+    p.add_argument(
         "--validation-every",
         type=int,
         default=0,
@@ -299,10 +302,10 @@ def main():
     atomic_json(args.output / "protocol.json", protocol)
     shutil.copy2(args.output / "protocol.json", persistent / "protocol.json")
     results = []
-    for label, candidate in [
-        ("default", asdict(Candidate(1, False))),
-        ("selected", rec["candidate"]),
-    ]:
+    candidates = [("selected", rec["candidate"])]
+    if not args.selected_only:
+        candidates.insert(0, ("default", asdict(Candidate(1, False))))
+    for label, candidate in candidates:
         out = args.output / label
         out.mkdir()
         request = dict(protocol, candidate=candidate, persistent_output=str(persistent / label))
@@ -347,6 +350,9 @@ def main():
             raise RuntimeError(f"Learning memory/update guard failed: {out}")
         results.append(result)
         shutil.copytree(args.output, persistent, dirs_exist_ok=True)
+    if args.selected_only:
+        print(args.output / "selected/result.json")
+        return
     a, b = results
     if (
         a["pid"] == b["pid"]

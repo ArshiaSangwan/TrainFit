@@ -630,9 +630,9 @@ def plot_comparison(result, output):
 
 
 def plot_probe_trace(result, output):
-    import matplotlib
+    from plot_style import METHOD_COLORS, use_course_style
 
-    matplotlib.use("Agg")
+    use_course_style()
     import matplotlib.pyplot as plt
 
     trace = result["horizon_probe_trace"]
@@ -643,12 +643,12 @@ def plot_probe_trace(result, output):
         (axes[1], "median_update_seconds", "predicted_update_seconds", 1, "Update latency (s)"),
     ):
         for key, values, marker, color in (
-            ("Measured", [r[measured] for r in probes], "o", "#187e73"),
+            ("Measured", [r[measured] for r in probes], "D", METHOD_COLORS["horizon"]),
             (
                 "Forecast before probe",
                 [(r["forecast"] or {}).get(forecast) for r in probes],
                 "x",
-                "#a46512",
+                METHOD_COLORS["reference"],
             ),
         ):
             points = [(i, value / scale) for i, value in enumerate(values) if value is not None]
@@ -661,16 +661,17 @@ def plot_probe_trace(result, output):
             [r["candidate"] for r in probes],
             rotation=30 if len(probes) > 3 else 0,
         )
-        ax.grid(axis="y", alpha=0.18)
+        ax.grid(axis="y")
     axes[0].axhline(
         result["protocol"]["budget_bytes"] / 1e9,
-        color="#667587",
+        color=METHOD_COLORS["default"],
         linestyle="--",
         label="Allocator budget",
     )
     axes[0].legend(frameon=False, fontsize="small")
     fig.suptitle(f"Adaptive probe sequence for {trace['horizon_updates']:,} planned updates")
-    fig.savefig(output / "probe-trace.png", dpi=180)
+    fig.savefig(output / "probe-trace.png")
+    fig.savefig(output / "probe-trace.pdf")
     plt.close(fig)
 
 
@@ -740,6 +741,9 @@ def horizon_contrast(reference_run: Path, peer_run: Path) -> dict:
 
 
 def plot_horizon_contrast(comparison: dict, output: Path) -> None:
+    from plot_style import METHOD_COLORS, use_course_style
+
+    use_course_style()
     import matplotlib.pyplot as plt
 
     short, long = comparison["runs"]
@@ -750,9 +754,11 @@ def plot_horizon_contrast(comparison: dict, output: Path) -> None:
     x = [0, lo, hi]
     y = [c0 + updates * slope for updates in x]
     fig, ax = plt.subplots(figsize=(6.6, 3.5), layout="constrained")
-    ax.axhline(0, color="#657587", linewidth=1, linestyle="--")
+    neutral = METHOD_COLORS["default"]
+    violet = METHOD_COLORS["horizon"]
+    ax.axhline(0, color=neutral, linewidth=1, linestyle="--")
     if slope and 0 < (crossover := -c0 / slope) < hi:
-        ax.axvline(crossover, color="#657587", linewidth=1, linestyle=":")
+        ax.axvline(crossover, color=neutral, linewidth=1, linestyle=":")
         ax.annotate(
             f"Equal projected cost\n{crossover:.1f} updates",
             (crossover, 0),
@@ -760,8 +766,8 @@ def plot_horizon_contrast(comparison: dict, output: Path) -> None:
             textcoords="offset points",
             fontsize="small",
         )
-    ax.plot(x, y, color="#215872", linewidth=2)
-    ax.scatter([lo, hi], y[1:], color=["#c46a29", "#0e7369"], zorder=3)
+    ax.plot(x, y, color=violet, linewidth=2, linestyle=":")
+    ax.scatter([lo, hi], y[1:], facecolors="white", edgecolors=violet, zorder=3)
     for updates, delta in zip([lo, hi], y[1:], strict=True):
         ax.annotate(
             f"{delta:+.1f} s at {updates:,}",
@@ -774,10 +780,11 @@ def plot_horizon_contrast(comparison: dict, output: Path) -> None:
     ax.set(
         xlabel="Future optimizer updates",
         ylabel="Projected time difference (s)",
-        title=f"Outcome from input {hi:,} minus outcome from input {lo:,}",
+        title=f"{hi:,} versus {lo:,} planned updates",
     )
     ax.margins(y=0.1)
-    fig.savefig(output / "horizon-contrast.png", dpi=180)
+    fig.savefig(output / "horizon-contrast.png")
+    fig.savefig(output / "horizon-contrast.pdf")
     plt.close(fig)
 
 

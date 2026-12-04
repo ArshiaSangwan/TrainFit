@@ -1,0 +1,48 @@
+version: 1
+device: NVIDIA A100-SXM4-40GB
+precision: fp32
+workload_seed: 42
+warmup_updates: 2
+screen_updates: 3
+reference_updates: 10
+recovery_reserve_seconds: 300
+learning_evidence: results/final-learning-D1-52073
+policy_replay:
+  random_seed_first: 0
+  random_seed_last: 29
+  random_probe_counts: [1, 3, 5, all]
+  horizon_updates: [50, 100, 250, 500, 1000, 2000, 5000]
+  ablations: [no-stopping, no-feasibility-weight, no-cost-term]
+source_sha256: e09a0481a35b3c9c3a212207f11b75a4f17a891677ac0d799f367690bf249a78
+controllers:
+  research_evaluation.py: c2ad6e1a29f1f3a8f660c2123ff723ceb1ea34f0ab1ec91fab6e3e08dcf7701a
+  reference_grid.py: c6fbbea625ccfbdec96a506f794693738ae3cf1406a920bb567abc83f499da35
+  recovery_baseline.py: f6c17bb76db18f3a58fb82850f178b0997c8c7a698babe898d76751ff13757d1
+  check_target.py: 8193e556d71b7906043ebb268d4b43826eb4d6118c7bd5d54bad6cf6937c9491
+blocks:
+  D1:
+    config: configs/final/1b-512.yaml
+    budget_gb: 20
+    horizon_updates: 1000
+    methods: [horizon, recovery-on, default, reference, recovery-both]
+    job_id: 52073
+    evidence: results/horizon-D1-52073
+  E2:
+    config: configs/final/410m-1024.yaml
+    budget_gb: 20
+    horizon_updates: 1000
+    methods: [reference, horizon, recovery-on, default, recovery-both, top-k]
+    job_id: 53022
+    evidence: results/horizon-E2-53022
+  E7:
+    config: configs/final/1b-1024.yaml
+    budget_gb: 26
+    horizon_updates: 1000
+    methods: [reference, horizon, recovery-on, default, recovery-both]
+    job_id: 52877
+    evidence: results/horizon-E7-52877
+cost_scopes:
+  search: Sum of trial process times including setup, warmup and failed attempts
+  warm_cache: Observed controller and verification wall time, excluding cold staging
+  selected_certification: Search plus selected numerical check and independent verification
+  future_updates: Projection using common reference latency when the reference is complete

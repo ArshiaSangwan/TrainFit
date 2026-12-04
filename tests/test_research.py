@@ -20,6 +20,50 @@ def script(name):
     return module
 
 
+def test_random_policy_uses_seeded_unique_legal_pairs():
+    order = script("research_evaluation").random_probe_order
+    candidates = [Candidate(b, checkpoint) for b in (1, 2, 4, 8) for checkpoint in (False, True)]
+    first = order(candidates, 0)
+    assert first[0] == Candidate(1, False)
+    assert len(first) == len(set(first)) == len(candidates)
+    assert set(first) == set(candidates)
+    assert order(list(reversed(candidates)), 0) == first
+    assert order(candidates, 1) != first
+    with pytest.raises(ValueError, match="unique legal candidates"):
+        order([*candidates, candidates[0]], 0)
+
+
+def test_ablation_changes_only_the_next_decision(monkeypatch):
+    controller = script("research_evaluation")
+    candidate = Candidate(2)
+    record = {"median_update_seconds": 2}
+    prediction = {
+        "candidate": asdict(candidate),
+        "projected_net_savings_seconds": -5,
+        "feasibility_weight": 0.5,
+        "predicted_update_seconds": 1.9,
+    }
+    calls = []
+    monkeypatch.setattr(controller, "rank", lambda records, budget: records)
+
+    def predict(remaining, observed, ranked, workload, budget, updates):
+        calls.append((observed, ranked))
+        return None, {"forecasts": [prediction], "reason": "no_positive_projected_savings"}
+
+    monkeypatch.setattr(controller, "propose_probe", predict)
+    choices = [
+        controller.choose_horizon_variant([candidate], [record], Workload(), 20, 50, mode)[0]
+        for mode in controller.HORIZON_VARIANTS
+    ]
+    assert choices == [None, candidate, None, candidate]
+    assert calls == [
+        ([record], [record]),
+        ([record], [record]),
+        ([], [record]),
+        ([record], [record]),
+    ]
+
+
 @pytest.fixture
 def baseline(tmp_path, monkeypatch):
     w = replace(
@@ -58,6 +102,58 @@ def baseline(tmp_path, monkeypatch):
         return result
 
     return w, grid, config, attempts, trial
+
+
+def test_successive_halving_charges_short_rejections_and_long_restarts(
+    baseline, tmp_path, monkeypatch
+):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    halving = script("course_replay").successive_halving
+    workload, grid, _, _, trial = baseline
+    root = tmp_path / "halving"
+    search = root / "top-k" / "search"
+    methods = [{"method": "top-k", "status": "verified", "attempt_directory": str(search.parent)}]
+    short, long = replace(workload, timed_steps=3), replace(workload, timed_steps=10)
+    budget = 20
+    restarts = {}
+    for candidate in grid:
+        result = trial(short, candidate, search / f"screen-{candidate.name}", budget, 30)
+        atomic_json(search / f"screen-{candidate.name}" / "result.json", result)
+        restarts[candidate] = trial(long, candidate, root / candidate.name, budget, 30) | {
+            "parent_wall_seconds": 3
+        }
+    verified = {Candidate(1, True): 2}
+    protocol = {"workload": asdict(short), "long_timed_steps": long.timed_steps}
+    outcome = halving(root, methods, protocol, grid, restarts, verified, budget)
+    assert outcome["short_attempts"] == 8
+    assert outcome["long_attempts"] == 4
+    assert outcome["short_search_seconds"] == 8
+    assert outcome["total_search_seconds"] == 20
+    assert outcome["long_rung"]["candidate"] == "b1-ckpt1"
+    assert outcome["long_rung"]["status"] == "reference_accepted"
+    assert len(outcome["short_trials_sha256"]) == len(grid)
+    (search / "screen-b1-ckpt1" / "result.json").unlink()
+    assert halving(root, methods, protocol, grid, restarts, verified, budget) is None
+
+
+def test_random_time_charges_cutoff_without_ranking_partial_trial(baseline, tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path("scripts").resolve()))
+    replay = script("course_replay").random_time_outcome
+    workload, _, _, _, trial = baseline
+    anchor, rejected, slow = Candidate(1), Candidate(2), Candidate(4, True)
+    order = [anchor, rejected, slow]
+    trials = {c: trial(workload, c, tmp_path / c.name, 20, 30) for c in order}
+    trials[slow]["parent_wall_seconds"] = 7
+    accepted = {anchor: 4, slow: 2}
+    result = replay(order, trials, accepted, 20, 5, 2)
+    assert result["search_seconds"] == 5
+    assert result["attempt_statuses"] == {"ok": 1, "budget_exceeded": 1}
+    assert result["cutoff_process_seconds"] == 3
+    assert result["candidate"] == anchor.name
+    assert result["cutoff_candidate"] == slow.name
+    refused = replay(order, {anchor: trials[anchor]}, accepted, 20, 2.5, 2)
+    assert refused["search_seconds"] == 1
+    assert refused["cutoff_candidate"] is None
 
 
 def test_independent_manual_runs_fixed_subset_and_counts_failures(baseline, tmp_path, monkeypatch):
