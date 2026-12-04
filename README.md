@@ -63,7 +63,7 @@ The separate 100-update learning checks used the same starting weights, data and
 Use Python 3.12 and [uv](https://docs.astral.sh/uv/) to install the locked environment.
 
 ```bash
-uv sync --locked --extra dev --extra baselines
+uv sync --locked --python 3.12 --extra dev --extra baselines
 .venv/bin/pytest -q
 ```
 
