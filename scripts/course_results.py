@@ -10,21 +10,13 @@ from pathlib import Path
 
 import yaml
 from analyze_results import plot_learning
-from plot_style import METHOD_COLORS, METHOD_MARKERS, use_course_style
+from plot_style import METHOD_COLORS, METHOD_LABELS, METHOD_MARKERS, use_course_style
 from review_final_block import review
 
 from trainfit.config import Candidate, load_config
 from trainfit.results import atomic_json, file_hash
 
-LABEL = {
-    "horizon": "TrainFit",
-    "reference": "Exhaustive",
-    "default": "Fixed default",
-    "recovery-on": "Recovery on",
-    "recovery-off": "Recovery off",
-    "recovery-both": "Recovery both",
-    "top-k": "Original shortlist",
-}
+LABEL = METHOD_LABELS
 
 
 def save_figure(fig, output, name):
@@ -173,7 +165,7 @@ def search_regret(blocks, output):
         ax.grid()
         ax.margins(x=0.10, y=0.12)
     axes[0].set_ylabel("Measured update latency regret (%)")
-    fig.legend(handles=handles.values(), loc="outside lower center", ncols=3, fontsize=10)
+    fig.legend(handles=handles.values(), loc="outside lower center", ncols=3, fontsize=9)
     fig.suptitle("Search cost and configuration quality", weight="bold")
     save_figure(fig, output, "search-regret")
 
@@ -216,7 +208,7 @@ def horizon_cost(blocks, output):
         handles=[handles[k] for k in methods if k in handles],
         loc="outside lower center",
         ncols=5,
-        fontsize=10,
+        fontsize=8,
     )
     fig.suptitle("Projected search and training cost", weight="bold")
     save_figure(fig, output, "projected-cost")

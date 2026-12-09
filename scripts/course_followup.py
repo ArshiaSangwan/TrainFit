@@ -11,7 +11,7 @@ from pathlib import Path
 
 import yaml
 from course_results import review_learning, save_figure, verify_learning_worker
-from plot_style import ABLATION_COLORS, METHOD_COLORS, use_course_style
+from plot_style import ABLATION_COLORS, METHOD_COLORS, METHOD_LABELS, use_course_style
 from research_evaluation import choose_horizon_variant, random_probe_order
 from review_final_block import review
 
@@ -97,7 +97,7 @@ def horizon_runs(paths):
 
 def human_choice(name):
     batch, checkpoint = name.removeprefix("b").split("-ckpt")
-    return f"Batch {batch}, " + ("on" if checkpoint == "1" else "off")
+    return f"Microbatch {batch}, checkpoint " + ("on" if checkpoint == "1" else "off")
 
 
 def compare_replicated_recovery(paths):
@@ -340,7 +340,7 @@ def plot_horizons(live, replay, output, name):
         ax.annotate(
             human_choice(row["candidate"]),
             (row["updates"], row["probes"]),
-            xytext=(4, 9),
+            xytext={50: (-8, 30), 250: (-48, 30), 1000: (4, 9)}[row["updates"]],
             textcoords="offset points",
             fontsize=9,
         )
@@ -394,9 +394,9 @@ def plot_d1_cost(root, output):
     costs = [rows[k]["search_process_seconds_observed"] for k in methods]
     if len({rows[k]["candidate"] for k in methods}) != 1:
         raise ValueError("D1 cost chart requires the same verified candidate")
-    fig, ax = plt.subplots(figsize=(6.2, 3.0), layout="constrained")
+    fig, ax = plt.subplots(figsize=(8.0, 3.0), layout="constrained")
     bars = ax.barh(
-        ["Recovery on", "TrainFit", "Exhaustive"],
+        [METHOD_LABELS[k] for k in methods],
         costs,
         color=[METHOD_COLORS[k] for k in methods],
         height=0.62,
@@ -427,12 +427,12 @@ def plot_ablations(rows, output):
         [labels[v] for v in variants], seconds, color=[ABLATION_COLORS[v] for v in variants]
     )
     annotations = [
-        f"{t:.0f} s · {len(row['probes'])} probes · {human_choice(row['method']['candidate'])}"
+        f"{t:.0f} s | {len(row['probes'])} probes | {human_choice(row['method']['candidate'])}"
         for t, row in zip(seconds, verified, strict=True)
     ]
-    ax.bar_label(bars, labels=annotations, padding=6, fontsize=9)
+    ax.bar_label(bars, labels=annotations, padding=6, fontsize=8)
     ax.set(
-        xlim=(0, max(seconds) * 1.66),
+        xlim=(0, max(seconds) * 1.95),
         xlabel="Observed search process time (s)",
         title=f"Search ablations at {verified[0]['horizon_updates']:,} planned updates",
     )

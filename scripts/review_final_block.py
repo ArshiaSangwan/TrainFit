@@ -539,6 +539,8 @@ def review(root):
 def plot_comparison(result, output):
     import matplotlib
 
+    from plot_style import METHOD_LABELS
+
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
@@ -563,7 +565,7 @@ def plot_comparison(result, output):
     ]:
         values = [r[key] for r in rows]
         bars = ax.barh(
-            [r["method"] for r in rows],
+            [METHOD_LABELS.get(r["method"], r["method"]) for r in rows],
             values,
             color=[colors.get(r["method"], "#2d709c") for r in rows],
         )
@@ -579,7 +581,7 @@ def plot_comparison(result, output):
     ]
     if components:
         fig, ax = plt.subplots(figsize=(7.8, 3.6), constrained_layout=True)
-        names = [r["method"] for r in components]
+        names = [METHOD_LABELS.get(r["method"], r["method"]) for r in components]
         left = [0.0] * len(names)
         for key, label, color in (
             ("startup", "Process start / exit", "#2d709c"),
@@ -602,10 +604,7 @@ def plot_comparison(result, output):
         None,
     )
     if baseline:
-        baseline_label = {
-            "recovery-both": "combined recovery",
-            "recovery-on": "checkpoint-on recovery",
-        }[baseline["method"]]
+        baseline_label = METHOD_LABELS[baseline["method"]]
         fig, ax = plt.subplots(figsize=(7.8, 4), constrained_layout=True)
         updates = (0, *HORIZONS)
         for row in rows:
@@ -616,7 +615,11 @@ def plot_comparison(result, output):
                 for u in updates
             ]
             ax.plot(
-                updates, delta, marker="o", label=row["method"], color=colors.get(row["method"])
+                updates,
+                delta,
+                marker="o",
+                label=METHOD_LABELS.get(row["method"], row["method"]),
+                color=colors.get(row["method"]),
             )
         ax.axhline(0, color="#909090", linestyle=":", zorder=0)
         ax.set(

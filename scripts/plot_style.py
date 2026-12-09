@@ -22,6 +22,22 @@ METHOD_COLORS = {
     "tpe": "#0D9488",
 }
 
+METHOD_LABELS = {
+    "horizon": "TrainFit",
+    "reference": "Exhaustive search",
+    "default": "Fixed default",
+    "recovery-on": "Batch reduction (checkpoint on)",
+    "recovery-off": "Batch reduction (checkpoint off)",
+    "recovery-both": "Batch reduction (both modes)",
+    "top-k": "Top-k search",
+    "margin": "Margin-based search",
+    "manual": "Manual selection",
+    "random-k": "Random search",
+    "random-time": "Time-limited random search",
+    "successive-halving": "Successive halving",
+}
+
+
 METHOD_MARKERS = {
     "horizon": "D",
     "reference": "s",
