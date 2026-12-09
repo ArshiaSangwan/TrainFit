@@ -18,7 +18,9 @@ The project evaluates full-parameter fine-tuning of Pythia-410M and Pythia-1B on
 
 ## Approach
 
-![TrainFit system workflow](docs/figures/system-workflow.svg)
+![TrainFit architecture showing the horizon scheduler, isolated GPU worker, measurement feedback, and independent verification](docs/figures/trainfit-architecture.png)
+
+Read the diagram from left to right. In the center, the scheduler sends one setting to a fresh GPU worker and receives its measurement record. When the loop ends, the fastest measured setting within budget goes to independent verification.
 
 ### Fixed effective batch
 
